@@ -7,19 +7,64 @@
 <meta name="description" content="Watching the AI transition, and building through it. Notes from an engineer.">
 <link rel="icon" href="avatar.png">
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101820; color: #F4F6F8; font: 18px/1.5 system-ui, sans-serif; }
-  main { max-width: 32rem; padding: 2rem; }
-  img { width: 96px; height: 96px; }
-  h1 { margin: 1rem 0 .5rem; font-size: 2.25rem; line-height: 1.1; }
-  a { color: #FFB000; }
+  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-400.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: Poppins; font-weight: 600; src: url(fonts/poppins-600.woff2) format("woff2"); font-display: swap; }
+  :root { --ink: #101820; --paper: #F4F6F8; --amber: #FFB000; --line: #2b3843; --ones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M14 12l5-4v18' fill='none' stroke='%232b3843' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 400 16px/1.5 Poppins, system-ui, sans-serif; }
+  header, main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 48px; padding-bottom: 40px; }
+  .name { display: flex; align-items: center; gap: 16px; }
+  .name svg { flex: none; width: 64px; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 32px; font-size: 12px; color: #b4bec8; }
+  h1 { margin: 0; font-size: clamp(24px, 6vw, 36px); line-height: 1.1; letter-spacing: -.02em; }
+  header p { margin: 12px 0 0; color: #b4bec8; }
+  a { color: var(--amber); }
+  a:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+  /* The deck: one card per app */
+  .deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; max-width: 1032px; margin: 0; padding: 0 0 80px; list-style: none; }
+  .card { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 260px; min-height: 364px; padding: 16px; border-radius: 18px; background: var(--paper); color: var(--ink); transition: transform .2s; }
+  .card:hover, .card:focus-within { transform: translateY(-8px) rotate(-1deg); }
+  .no { font-weight: 600; font-size: 18px; line-height: 1; } .no i { font-style: normal; color: #d08f00; }
+  .no.end { align-self: flex-end; margin-top: auto; transform: rotate(180deg); }
+  .card img { display: block; width: 100%; margin: 12px 0; }
+  .card h2 { margin: 0; font-size: 18px; line-height: 1.2; }
+  .card h2 a { color: inherit; text-decoration: none; outline: none; }
+  .card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+  .card h2 a:focus-visible::after { outline: 3px solid var(--amber); outline-offset: 4px; }
+  .card p { margin: 4px 0 8px; font-size: 14px; }
+  .card p a { position: relative; color: inherit; }
+  .card.back { align-items: center; justify-content: center; border: 10px solid var(--paper); background: var(--ink) var(--ones) center; color: #b4bec8; }
+  .card.back:hover { transform: none; }
+  .card.back span { padding: 8px 16px; font-size: 14px; background: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover, .card:focus-within { transform: none; } }
 </style>
 </head>
 <body>
-<main>
-  <img src="avatar.png" alt="">
-  <h1>Somewhat Singular</h1>
+<header>
+  <div class="name">
+    <svg viewBox="100 170 570 470" aria-hidden="true"><path d="M140 470C180 380 245 380 285 430S390 480 430 390" fill="none" stroke="#FFB000" stroke-width="64" stroke-linecap="round"/><path d="M540 285L625 220V590" fill="none" stroke="#F4F6F8" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Somewhat Singular</h1>
+  </div>
   <p>Watching the AI transition, and building through it. Notes from an engineer.</p>
-  <p><a href="https://somewhatsingular.substack.com/">Read it on Substack</a></p>
+  <p class="links"><a href="https://somewhatsingular.substack.com/">Read it on Substack</a> <a href="https://www.youtube.com/@SomewhatSingular">Watch on YouTube</a> <a href="https://github.com/somewhat-singular">Code on GitHub</a></p>
+</header>
+<main id="apps">
+  <ul class="deck" aria-label="Apps">
+    <!-- One <li> per app, see README.md -->
+    <li class="card">
+      <span class="no" aria-hidden="true"><i>~</i>1</span>
+      <img src="tainted/card.svg" alt="">
+      <h2><a href="tainted/">Tainted</a></h2>
+      <p>See which parts of an AI agent session the model wrote, square by square.</p>
+      <p><a href="https://somewhatsingular.substack.com/p/tainted">Read the article</a></p>
+      <span class="no end" aria-hidden="true"><i>~</i>1</span>
+    </li>
+    <li class="card back"><span>More to come</span></li>
+  </ul>
 </main>
+<footer>© 2026 Somewhat Singular. Text and images: all rights reserved. Code: <a href="https://github.com/somewhat-singular/somewhat-singular.github.io/blob/main/LICENSE">MIT licence</a>. Each app lists its own licences.</footer>
 </body>
 </html>
