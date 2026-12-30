@@ -15,6 +15,8 @@ https://somewhat-singular.github.io/
 `tainted/` is generated from https://github.com/somewhat-singular/tainted with `make site`. Do not edit it by hand.
 Its own licences are in that folder. The Poppins font is under the SIL Open Font License, see `fonts/Poppins-OFL.txt`.
 
+`open-weight-brief/` is generated too. Do not edit it by hand. Its licences are in its folder and its footer.
+
 ## Analytics
 
 `analytics.js` asks for consent, then loads Google Analytics through Tag Manager. It never loads on a local copy. `privacy.html` explains it and lets visitors change their choice: keep the two in step.
